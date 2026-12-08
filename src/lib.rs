@@ -19,3 +19,13 @@ pub const ETHEREUM_ACCOUNT_SIGNATURES: ComponentEvidence = ComponentEvidence {
     source_url: "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
     reviewed_on: "2026-12-08",
 };
+
+pub const ETHEREUM_VALIDATOR_SIGNATURES: ComponentEvidence = ComponentEvidence {
+    component: "validator-signatures",
+    primitive: "BLS",
+    role: "Sign validator votes in Ethereum's proof-of-stake consensus.",
+    observation: "Signatures from multiple validators can be combined into one aggregate signature.",
+    unknown: "Whether a particular validator signed a given vote.",
+    source_url: "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
+    reviewed_on: "2026-12-08",
+};
