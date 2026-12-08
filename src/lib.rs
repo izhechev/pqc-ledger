@@ -1,0 +1,21 @@
+/// A sourced observation about a protocol component in a reviewed, offline snapshot.
+#[derive(Debug)]
+pub struct ComponentEvidence {
+    pub component: &'static str,
+    pub primitive: &'static str,
+    pub role: &'static str,
+    pub observation: &'static str,
+    pub unknown: &'static str,
+    pub source_url: &'static str,
+    pub reviewed_on: &'static str,
+}
+
+pub const ETHEREUM_ACCOUNT_SIGNATURES: ComponentEvidence = ComponentEvidence {
+    component: "account-signatures",
+    primitive: "ECDSA over secp256k1",
+    role: "Authorize transactions from standard Ethereum externally owned accounts.",
+    observation: "Sending a signed transaction exposes the sender's public key onchain.",
+    unknown: "Whether a particular account has exposed its public key.",
+    source_url: "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
+    reviewed_on: "2026-12-08",
+};
