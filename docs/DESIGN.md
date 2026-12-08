@@ -1,6 +1,6 @@
 # PQC Ledger — design proposal
 
-**Status:** proposed, not implemented · **Date:** 8 December 2026
+**Status:** implemented for the curated Ethereum snapshot · **Date:** 8 December 2026
 
 **Related:** [Project plan](PROJECT_PLAN.md) · [Research](RESEARCH.md)
 
@@ -33,11 +33,11 @@ flowchart LR
     JSON --> User
 ```
 
-All boxes are local. The assessment path and profiles are **proposed**; only the existing scanner and its HTML report currently exist.
+All boxes are local. The assessment path and profiles are **proposed**; the offline assessment path for the curated Ethereum profile is implemented, and only the existing scanner and its HTML report were shipped before it.
 
 | Part | MVP responsibility | Status |
 | --- | --- | --- |
-| CLI | Route `scan` and the proposed `assess`; validate arguments. | `scan` exists; `assess` planned. |
+| CLI | Route `scan` and the proposed `assess`; validate arguments. | `scan` exists; `assess ethereum --format json` exists; profile expansion planned. |
 | Curated profiles | Store Ethereum component facts, citations, dates, unknowns and migration candidates. | Planned. |
 | Assessment builder | Validate a profile and construct a stable, scoped report. | Planned. |
 | JSON renderer | Serialize the report to stdout; diagnostics to stderr. | Planned. |
@@ -65,14 +65,14 @@ sequenceDiagram
     end
 ```
 
-**Proposed commands, not available yet:**
+**Available commands:**
 
 ```sh
 pqc-ledger assess ethereum --format json
 pqc-ledger scan ./examples/demo --format html
 ```
 
-The first command is planned; the second is the current scanner. The tool writes to stdout rather than choosing or overwriting a file. Shell redirection can still overwrite an existing destination.
+The first writes the offline Ethereum JSON assessment; the second writes the HTML scan report. The tool writes to stdout rather than choosing or overwriting a file. Shell redirection can still overwrite an existing destination.
 
 ## 4. Evidence and output model
 
