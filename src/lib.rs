@@ -71,6 +71,11 @@ pub const ETHEREUM_BLOB_COMMITMENTS: ComponentEvidence = ComponentEvidence {
 pub const ETHEREUM_PROFILE_VERSION: &str = "0.1";
 pub const ETHEREUM_DISCLAIMER: &str =
     "Offline ecosystem snapshot; not a wallet audit or safety guarantee.";
+pub const ETHEREUM_OMITTED_AREAS: &[&str] = &[
+    "Application-layer proof systems outside the curated profile.",
+    "Wallet inspection, addresses, keys and live chain data.",
+    "Protocol changes; the profile reports research status only.",
+];
 
 fn component_json(evidence: &ComponentEvidence) -> String {
     let mut candidates = String::from("[");
@@ -127,6 +132,14 @@ pub fn ethereum_assessment_json() -> String {
         component_json(&ETHEREUM_VALIDATOR_SIGNATURES),
         component_json(&ETHEREUM_BLOB_COMMITMENTS),
     );
+    let mut omitted_areas = String::from("[");
+    for (index, area) in ETHEREUM_OMITTED_AREAS.iter().enumerate() {
+        if index > 0 {
+            omitted_areas.push(',');
+        }
+        omitted_areas.push_str(&format!(r#""{area}""#, area = area));
+    }
+    omitted_areas.push(']');
     format!(
         r#"
 {{
@@ -135,13 +148,15 @@ pub fn ethereum_assessment_json() -> String {
     "profile_version": "{profile_version}",
     "reviewed_on": "{reviewed_on}",
     "disclaimer": "{disclaimer}",
-    "components": {components}
+    "components": {components},
+    "omitted_areas": {omitted_areas}
 }}
 "#,
         profile_version = ETHEREUM_PROFILE_VERSION,
         reviewed_on = ETHEREUM_ACCOUNT_SIGNATURES.reviewed_on,
         disclaimer = ETHEREUM_DISCLAIMER,
         components = components,
+        omitted_areas = omitted_areas,
     )
 }
 
