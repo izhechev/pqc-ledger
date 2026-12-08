@@ -2,13 +2,14 @@
 
 PQC Ledger is an early-stage Rust project exploring how altcoin ecosystems could prepare for quantum computing. The goal is to help explain cryptographic risks and possible migration approaches.
 
-**Current status:** The project contains a local source-code scanner inherited from PQC Compass. Coin-specific assessments and migration proposals are not implemented yet. The scanner does not analyze wallets or blockchains, and cannot fix or upgrade a cryptocurrency.
+**Current status:** The project contains a local source-code scanner inherited from PQC Compass and an offline `assess ethereum --format json` command for one curated Ethereum profile. Coin-specific assessments and migration proposals are not implemented yet for other networks. The scanner does not analyze wallets or blockchains, and cannot fix or upgrade a cryptocurrency.
 
 ## Current capabilities
 
 - Scan supported source files for selected RSA, elliptic-curve and Diffie–Hellman API patterns.
 - Generate an HTML report with source locations, evidence and suggested review steps.
 - Run locally without uploading source code or requiring external dependencies.
+- Run an offline Ethereum assessment that writes a cited JSON snapshot of account signatures, validator signatures and blob commitments.
 
 Findings are review leads, not confirmed vulnerabilities. An empty report does not mean a project is quantum-safe.
 
@@ -20,6 +21,7 @@ Install [Rust](https://www.rust-lang.org/tools/install), then:
 git clone https://github.com/izhechev/pqc-ledger.git
 cd pqc-ledger
 cargo run -- scan ./examples/demo --format html > report.html
+cargo run -- assess ethereum --format json > assessment.json
 ```
 
 Open `report.html` in a browser. For your own project:
@@ -28,7 +30,7 @@ Open `report.html` in a browser. For your own project:
 cargo run -- scan "/path/to/project" --format html > report.html
 ```
 
-The report is written to standard output; diagnostics go to standard error. Avoid redirecting output to an existing file you want to keep: your shell will overwrite it.
+The reports are written to standard output; diagnostics go to standard error. Avoid redirecting output to an existing file you want to keep: your shell will overwrite it. The assessment is an offline, cited snapshot, not a wallet or network audit.
 
 ## Scanner scope and limitations
 
