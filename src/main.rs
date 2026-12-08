@@ -310,7 +310,7 @@ footer{{display:flex;justify-content:space-between;gap:20px;border-top:2px solid
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.as_slice() == ["--help"] || args.as_slice() == ["-h"] {
-        println!("PQC Ledger\n\nUsage: pqc-ledger scan <directory> [--format html]\n\nWrites an HTML report to stdout. Scan results are heuristic, not a security audit.");
+        println!("PQC Ledger\n\nUsage: pqc-ledger scan <directory> [--format html]\npqc-ledger assess ethereum --format json\n\nWrites an HTML report or an offline JSON assessment to stdout. Scan results are heuristic, not a security audit; assessments cite reviewed sources and are not safety guarantees.");
         return Ok(());
     }
     if args.first().map(String::as_str) == Some("assess") {
