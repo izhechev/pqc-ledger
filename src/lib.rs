@@ -76,7 +76,7 @@ fn component_json(evidence: &ComponentEvidence) -> String {
     let mut candidates = String::from("[");
     for (index, candidate) in evidence.candidates.iter().enumerate() {
         if index > 0 {
-            candidates.push_str(",");
+            candidates.push(',');
         }
         candidates.push_str(&format!(
             r#"
