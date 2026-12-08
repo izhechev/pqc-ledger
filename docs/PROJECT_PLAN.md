@@ -1,6 +1,6 @@
 # PQC Ledger — project plan
 
-**Status:** proposal, 8 December 2026
+**Status:** proposal; implementation status updated 8 December 2026
 
 **Related:** [Design](DESIGN.md) · [Research](RESEARCH.md)
 
@@ -48,7 +48,7 @@ Estimates are **rough solo-developer working days**, not deadlines. They exclude
 | M4 — Test and review | Tests, documentation and independent review. | CI passes; test cases cover all components, unsupported inputs and missing evidence; request an independent cryptographic review before positioning the app as a decision tool. | 2–4 days plus review |
 | Later — Expansion | Solana profile, HTML presentation or more networks. | Only after source review, profile-specific tests and confirmed user need. | Not estimated |
 
-The MVP is M1–M4. M0 is this documentation, not an implemented assessment feature.
+The MVP is M1–M4. M0 is this documentation, not an implemented assessment feature. M1 (typed evidence records), M2 (offline assessment) and M3 (candidate approaches) are implemented for the curated Ethereum profile as of 8 December 2026; M4 covers final tests, documentation and independent review.
 
 ## 4. MVP acceptance checklist
 
