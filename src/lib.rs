@@ -40,6 +40,61 @@ pub const ETHEREUM_BLOB_COMMITMENTS: ComponentEvidence = ComponentEvidence {
     reviewed_on: "2026-12-08",
 };
 
+pub const ETHEREUM_PROFILE_VERSION: &str = "0.1";
+pub const ETHEREUM_DISCLAIMER: &str =
+    "Offline ecosystem snapshot; not a wallet audit or safety guarantee.";
+
+fn component_json(evidence: &ComponentEvidence) -> String {
+    format!(
+        r#"
+{{
+        "id": "{id}",
+        "primitive": "{primitive}",
+        "role": "{role}",
+        "observation": "{observation}",
+        "unknown": "{unknown}",
+        "source_url": "{source_url}",
+        "reviewed_on": "{reviewed_on}"
+    }}"#,
+        id = evidence.component,
+        primitive = evidence.primitive,
+        role = evidence.role,
+        observation = evidence.observation,
+        unknown = evidence.unknown,
+        source_url = evidence.source_url,
+        reviewed_on = evidence.reviewed_on,
+    )
+}
+
+pub fn ethereum_assessment_json() -> String {
+    let components = format!(
+        r#"[
+    {},
+    {},
+    {}
+]"#,
+        component_json(&ETHEREUM_ACCOUNT_SIGNATURES),
+        component_json(&ETHEREUM_VALIDATOR_SIGNATURES),
+        component_json(&ETHEREUM_BLOB_COMMITMENTS),
+    );
+    format!(
+        r#"
+{{
+    "schema_version": 1,
+    "network": "ethereum",
+    "profile_version": "{profile_version}",
+    "reviewed_on": "{reviewed_on}",
+    "disclaimer": "{disclaimer}",
+    "components": {components}
+}}
+"#,
+        profile_version = ETHEREUM_PROFILE_VERSION,
+        reviewed_on = ETHEREUM_ACCOUNT_SIGNATURES.reviewed_on,
+        disclaimer = ETHEREUM_DISCLAIMER,
+        components = components,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

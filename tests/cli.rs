@@ -107,3 +107,34 @@ fn cli_finds_python_ed25519_and_x25519_key_generation() {
     assert!(html.contains("keys.py:2"));
     assert!(!html.contains("keys.py:3"));
 }
+
+#[test]
+fn cli_produces_ethereum_assessment_json() {
+    let output = Command::new(env!("CARGO_BIN_EXE_pqc-ledger"))
+        .args(["assess", "ethereum", "--format", "json"])
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    let json = String::from_utf8(output.stdout).unwrap();
+    assert!(json.contains("\"network\": \"ethereum\""));
+    assert!(json.contains("\"account-signatures\""));
+    assert!(json.contains("\"validator-signatures\""));
+    assert!(json.contains("\"blob-commitments\""));
+    assert!(json.contains("Offline ecosystem snapshot"));
+}
+
+#[test]
+fn cli_rejects_unsupported_assessment_profile_and_format() {
+    let unsupported = Command::new(env!("CARGO_BIN_EXE_pqc-ledger"))
+        .args(["assess", "solana", "--format", "json"])
+        .output()
+        .unwrap();
+    assert!(!unsupported.status.success());
+    assert!(unsupported.stdout.is_empty());
+    let wrong_format = Command::new(env!("CARGO_BIN_EXE_pqc-ledger"))
+        .args(["assess", "ethereum", "--format", "html"])
+        .output()
+        .unwrap();
+    assert!(!wrong_format.status.success());
+    assert!(wrong_format.stdout.is_empty());
+}

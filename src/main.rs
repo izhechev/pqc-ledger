@@ -5,6 +5,8 @@ use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use pqc_ledger::ethereum_assessment_json;
+
 const MAX_FILE_SIZE: u64 = 1024 * 1024;
 const SOURCE_EXTENSIONS: &[&str] = &["py", "js", "mjs", "cjs", "ts", "java", "go", "rs"];
 const SKIP_DIRS: &[&str] = &[".git", "node_modules", "target", ".venv", "venv", "vendor"];
@@ -309,6 +311,16 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.as_slice() == ["--help"] || args.as_slice() == ["-h"] {
         println!("PQC Ledger\n\nUsage: pqc-ledger scan <directory> [--format html]\n\nWrites an HTML report to stdout. Scan results are heuristic, not a security audit.");
+        return Ok(());
+    }
+    if args.first().map(String::as_str) == Some("assess") {
+        if args.len() != 4 || args[2] != "--format" || args[3] != "json" || args[1] != "ethereum" {
+            return Err("Usage: pqc-ledger assess ethereum --format json".into());
+        }
+        io::stdout()
+            .write_all(ethereum_assessment_json().as_bytes())
+            .and_then(|_| io::stdout().flush())
+            .map_err(|error| format!("could not write report: {error}"))?;
         return Ok(());
     }
     if args.len() < 2
