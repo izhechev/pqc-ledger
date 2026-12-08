@@ -5,3 +5,4 @@ edition = "2021"
 description = "A Rust foundation for exploring post-quantum blockchain readiness."
 
 [dependencies]
+ml-kem = { version = "0.3.5", features = ["getrandom"] }

@@ -1,3 +1,5 @@
+pub mod pqc;
+
 #[derive(Debug)]
 pub struct CandidateApproach {
     pub name: &'static str,
