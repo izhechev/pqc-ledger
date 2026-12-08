@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PQC Ledger — Ethereum Quantum Assessment Viewer</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --accent: #c0392b;
+      --border: #ddd;
+      --card: #fff;
+      --code-bg: #f4f4f4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --fg: #e8e8e8;
+        --muted: #aaa;
+        --accent: #e74c3c;
+        --border: #333;
+        --card: #1e1e1e;
+        --code-bg: #2a2a2a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font: 15px/1.6 system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--fg);
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    header { margin-bottom: 2rem; }
+    h1 { font-size: 2rem; margin: 0 0 .5rem; }
+    .subtitle { color: var(--muted); margin: 0; }
+    .disclaimer {
+      background: #fff3cd; border: 1px solid #ffeeba;
+      color: #856404; padding: 1rem; border-radius: 4px;
+      margin-bottom: 1.5rem; font-size: .95rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      .disclaimer { background: #3a2d00; border-color: #5c4200; color: #ffd54f; }
+    }
+    .meta { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; font-size: .9rem; color: var(--muted); }
+    .meta strong { color: var(--fg); }
+    section { margin-bottom: 2rem; }
+    h2 { font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: .4rem; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+    th, td { padding: .6rem .8rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--card); font-weight: 600; width: 180px; }
+    tr:last-child td, tr:last-child th { border-bottom: none; }
+    .status { display: inline-block; padding: .15rem .5rem; border-radius: 3px; font-size: .8rem; font-weight: 600; text-transform: uppercase; }
+    .status-draft { background: #fff3cd; color: #856404; }
+    .status-research { background: #cce5ff; color: #004085; }
+    .status-deployed { background: #d4edda; color: #155724; }
+    .status-unknown { background: #e2e3e5; color: #383d41; }
+    @media (prefers-color-scheme: dark) {
+      .status-draft { background: #3a2d00; color: #ffd54f; }
+      .status-research { background: #1a2335; color: #90caf9; }
+      .status-deployed { background: #1b3a1b; color: #81c784; }
+      .status-unknown { background: #333; color: #aaa; }
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: var(--code-bg); padding: .1rem .3rem; border-radius: 3px; font-size: .9em; }
+    pre { background: var(--code-bg); padding: 1rem; overflow: auto; border-radius: 4px; font-size: .85rem; line-height: 1.5; }
+    .omitted { padding-left: 1.2rem; margin: .5rem 0; color: var(--muted); }
+    .omitted li { margin: .3rem 0; }
+    .file-input { margin-bottom: 1.5rem; }
+    .file-input input { display: none; }
+    .file-input label { display: inline-block; padding: .6rem 1.2rem; background: var(--accent); color: white; border-radius: 4px; cursor: pointer; font-weight: 500; }
+    .file-input label:hover { opacity: .9; }
+    .hidden { display: none !important; }
+    .footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; text-align: center; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>PQC Ledger — Ethereum Quantum Assessment</h1>
+    <p class="subtitle">Offline, cited snapshot of quantum-relevant cryptographic components</p>
+  </header>
+
+  <div class="disclaimer" id="disclaimer"></div>
+
+  <div class="file-input">
+    <input type="file" id="jsonFile" accept=".json" onchange="loadFile(event)">
+    <label for="jsonFile">Load assessment.json</label>
+  </div>
+
+  <div class="meta" id="meta"></div>
+
+  <section id="componentsSection" class="hidden">
+    <h2>Components</h2>
+    <table id="componentsTable"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="omittedSection" class="hidden">
+    <h2>Omitted areas</h2>
+    <ul id="omittedList" class="omitted"></ul>
+  </section>
+
+  <footer class="footer">
+    PQC Ledger · <a href="https://github.com/izhechev/pqc-ledger">github.com/izhechev/pqc-ledger</a> · Offline assessment, not a security audit
+  </footer>
+</main>
+
+<script>
+const SAMPLE_URL = 'assessment.json';
+
+function loadFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => render(JSON.parse(e.target.result));
+  reader.readAsText(file);
+}
+
+async function loadDefault() {
+  try {
+    const res = await fetch(SAMPLE_URL);
+    if (res.ok) {
+      const data = await res.json();
+      render(data);
+    }
+  } catch (_) {}
+}
+
+function render(data) {
+  document.getElementById('disclaimer').textContent = data.disclaimer || '';
+  const meta = document.getElementById('meta');
+  meta.innerHTML = `
+    <div><strong>Network:</strong> ${escapeHtml(data.network || '—')}</div>
+    <div><strong>Profile version:</strong> ${escapeHtml(data.profile_version || '—')}</div>
+    <div><strong>Reviewed:</strong> ${escapeHtml(data.reviewed_on || '—')}</div>
+    <div><strong>Schema:</strong> ${escapeHtml(data.schema_version || '—')}</div>
+  `;
+
+  const compSection = document.getElementById('componentsSection');
+  const compTable = document.getElementById('componentsTable').querySelector('tbody');
+  compTable.innerHTML = '';
+  (data.components || []).forEach((c, i) => {
+    const rows = [
+      ['ID', c.id],
+      ['Primitive', c.primitive],
+      ['Role', c.role],
+      ['Observation', c.observation],
+      ['Unknown', c.unknown],
+      ['Source', c.source_url ? `<a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">view</a>` : '—'],
+      ['Reviewed', c.reviewed_on || '—'],
+    ];
+    if (c.candidate_approaches?.length) {
+      rows.push(['Candidates', '']);
+      c.candidate_approaches.forEach((ca, j) => {
+        rows.push([`  ${ca.name}`, `
+          <span class="status status-${ca.status || 'unknown'}">${ca.status || 'unknown'}</span>
+          <br>${escapeHtml(ca.limitations || '')}
+          ${ca.source_url ? `<br><a href="${escapeHtml(ca.source_url)}" target="_blank" rel="noopener">source</a>` : ''}
+        `]);
+      });
+    }
+    if (i < (data.components || []).length - 1) {
+      rows.push(['—', '<hr style="border:none;border-top:1px solid var(--border);margin:.5rem 0;">']);
+    }
+    rows.forEach(([label, value]) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<th>${escapeHtml(label)}</th><td>${value}</td>`;
+      compTable.appendChild(tr);
+    });
+  });
+  compSection.classList.remove('hidden');
+
+  const omittedList = document.getElementById('omittedList');
+  omittedList.innerHTML = '';
+  (data.omitted_areas || []).forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    omittedList.appendChild(li);
+  });
+  if ((data.omitted_areas || []).length) {
+    document.getElementById('omittedSection').classList.remove('hidden');
+  }
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text).replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+loadDefault();
+</script>
+</body>
+</html>

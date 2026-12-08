@@ -1,0 +1,62 @@
+
+{
+    "schema_version": 1,
+    "network": "ethereum",
+    "profile_version": "0.1",
+    "reviewed_on": "2026-12-08",
+    "disclaimer": "Offline ecosystem snapshot; not a wallet audit or safety guarantee.",
+    "components": [
+    
+{
+        "id": "account-signatures",
+        "primitive": "ECDSA over secp256k1",
+        "role": "Authorize transactions from standard Ethereum externally owned accounts.",
+        "observation": "Sending a signed transaction exposes the sender's public key onchain.",
+        "unknown": "Whether a particular account has exposed its public key.",
+        "source_url": "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
+        "reviewed_on": "2026-12-08",
+        "candidate_approaches": [
+{
+                "name": "Signature agility",
+                "status": "draft",
+                "limitations": "Requires protocol and wallet support; the transition is not automatic.",
+                "source_url": "https://eips.ethereum.org/EIPS/eip-8141"
+            }]
+    },
+    
+{
+        "id": "validator-signatures",
+        "primitive": "BLS",
+        "role": "Sign validator votes in Ethereum's proof-of-stake consensus.",
+        "observation": "Signatures from multiple validators can be combined into one aggregate signature.",
+        "unknown": "Whether a particular validator signed a given vote.",
+        "source_url": "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
+        "reviewed_on": "2026-12-08",
+        "candidate_approaches": [
+{
+                "name": "leanXMSS migration",
+                "status": "research",
+                "limitations": "Hash-based signatures are larger than BLS; aggregation via leanVM must be validated.",
+                "source_url": "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md"
+            }]
+    },
+    
+{
+        "id": "blob-commitments",
+        "primitive": "KZG polynomial commitment",
+        "role": "Commit to the contents of an Ethereum transaction blob.",
+        "observation": "A KZG proof lets a verifier check that a supplied blob matches its commitment.",
+        "unknown": "Whether a particular blob is currently available to download.",
+        "source_url": "https://eips.ethereum.org/EIPS/eip-4844#networking",
+        "reviewed_on": "2026-12-08",
+        "candidate_approaches": [
+{
+                "name": "Alternative commitments",
+                "status": "research",
+                "limitations": "Alternative commitment schemes are being researched; deployment status is unknown.",
+                "source_url": "https://eips.ethereum.org/EIPS/eip-4844"
+            }]
+    }
+],
+    "omitted_areas": ["Application-layer proof systems outside the curated profile.","Wallet inspection, addresses, keys and live chain data.","Protocol changes; the profile reports research status only."]
+}
