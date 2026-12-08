@@ -1,5 +1,9 @@
 # PQC Ledger
 
+[![Tests](https://github.com/izhechev/pqc-ledger/workflows/Tests/badge.svg)](https://github.com/izhechev/pqc-ledger/actions/workflows/test.yml)
+[![Pages](https://github.com/izhechev/pqc-ledger/workflows/Deploy%20to%20GitHub%20Pages/badge.svg)](https://github.com/izhechev/pqc-ledger/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/izhechev/pqc-ledger)](https://github.com/izhechev/pqc-ledger/releases)
+
 PQC Ledger is an early-stage Rust project exploring how altcoin ecosystems could prepare for quantum computing. The goal is to help explain cryptographic risks and possible migration approaches.
 
 **Current status:** The project contains a local source-code scanner inherited from PQC Compass and an offline `assess ethereum --format json` command for one curated Ethereum profile. Coin-specific assessments and migration proposals are not implemented yet for other networks. The scanner does not analyze wallets or blockchains, and cannot fix or upgrade a cryptocurrency.
@@ -25,6 +29,11 @@ cargo run -- assess ethereum --format json > assessment.json
 ```
 
 Open `report.html` in a browser. For your own project:
+
+View the assessment in a browser (no install):
+
+[Live viewer](https://izhechev.github.io/pqc-ledger/) — paste `assessment.json` or load the bundled example.
+
 
 ```sh
 cargo run -- scan "/path/to/project" --format html > report.html
