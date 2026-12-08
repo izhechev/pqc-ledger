@@ -32,6 +32,8 @@ The scanner reads only supported source files, skips symlinks and common generat
 
 ## Development
 
+GitHub Actions runs the tests on every push and pull request.
+
 ```sh
 cargo test
 cargo fmt --check
