@@ -51,7 +51,6 @@ The scanner reads only supported source files, skips symlinks and common generat
 - [Project plan](docs/PROJECT_PLAN.md)
 - [Design proposal and diagrams](docs/DESIGN.md)
 - [Research notes and sources](docs/RESEARCH.md)
-- [Independent review request](docs/REVIEW.md)
 
 ## Development
 
