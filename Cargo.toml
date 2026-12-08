@@ -6,3 +6,4 @@ description = "A Rust foundation for exploring post-quantum blockchain readiness
 
 [dependencies]
 ml-kem = { version = "0.3.5", features = ["getrandom"] }
+ml-dsa = { version = "0.1.2", features = ["getrandom", "rand_core"] }
