@@ -39,3 +39,23 @@ pub const ETHEREUM_BLOB_COMMITMENTS: ComponentEvidence = ComponentEvidence {
     source_url: "https://eips.ethereum.org/EIPS/eip-4844#networking",
     reviewed_on: "2026-12-08",
 };
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ethereum_evidence_records_carry_sources_and_unknowns() {
+        for evidence in [
+            ETHEREUM_ACCOUNT_SIGNATURES,
+            ETHEREUM_VALIDATOR_SIGNATURES,
+            ETHEREUM_BLOB_COMMITMENTS,
+        ] {
+            assert!(!evidence.source_url.is_empty());
+            assert!(!evidence.component.is_empty());
+            assert!(!evidence.primitive.is_empty());
+            assert!(!evidence.unknown.is_empty());
+            assert!(!evidence.reviewed_on.is_empty());
+        }
+    }
+}
