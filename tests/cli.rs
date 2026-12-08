@@ -120,6 +120,7 @@ fn cli_produces_ethereum_assessment_json() {
     assert!(json.contains("\"account-signatures\""));
     assert!(json.contains("\"validator-signatures\""));
     assert!(json.contains("\"blob-commitments\""));
+    assert!(json.contains("\"candidate_approaches\""));
     assert!(json.contains("Offline ecosystem snapshot"));
 }
 

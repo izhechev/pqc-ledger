@@ -1,3 +1,11 @@
+#[derive(Debug)]
+pub struct CandidateApproach {
+    pub name: &'static str,
+    pub status: &'static str,
+    pub limitations: &'static str,
+    pub source_url: &'static str,
+}
+
 /// A sourced observation about a protocol component in a reviewed, offline snapshot.
 #[derive(Debug)]
 pub struct ComponentEvidence {
@@ -8,6 +16,7 @@ pub struct ComponentEvidence {
     pub unknown: &'static str,
     pub source_url: &'static str,
     pub reviewed_on: &'static str,
+    pub candidates: &'static [CandidateApproach],
 }
 
 pub const ETHEREUM_ACCOUNT_SIGNATURES: ComponentEvidence = ComponentEvidence {
@@ -18,6 +27,12 @@ pub const ETHEREUM_ACCOUNT_SIGNATURES: ComponentEvidence = ComponentEvidence {
     unknown: "Whether a particular account has exposed its public key.",
     source_url: "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
     reviewed_on: "2026-12-08",
+    candidates: &[CandidateApproach {
+        name: "Signature agility",
+        status: "draft",
+        limitations: "Requires protocol and wallet support; the transition is not automatic.",
+        source_url: "https://eips.ethereum.org/EIPS/eip-8141",
+    }],
 };
 
 pub const ETHEREUM_VALIDATOR_SIGNATURES: ComponentEvidence = ComponentEvidence {
@@ -28,6 +43,12 @@ pub const ETHEREUM_VALIDATOR_SIGNATURES: ComponentEvidence = ComponentEvidence {
     unknown: "Whether a particular validator signed a given vote.",
     source_url: "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
     reviewed_on: "2026-12-08",
+    candidates: &[CandidateApproach {
+        name: "leanXMSS migration",
+        status: "research",
+        limitations: "Hash-based signatures are larger than BLS; aggregation via leanVM must be validated.",
+        source_url: "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
+    }],
 };
 
 pub const ETHEREUM_BLOB_COMMITMENTS: ComponentEvidence = ComponentEvidence {
@@ -38,6 +59,13 @@ pub const ETHEREUM_BLOB_COMMITMENTS: ComponentEvidence = ComponentEvidence {
     unknown: "Whether a particular blob is currently available to download.",
     source_url: "https://eips.ethereum.org/EIPS/eip-4844#networking",
     reviewed_on: "2026-12-08",
+    candidates: &[CandidateApproach {
+        name: "Alternative commitments",
+        status: "research",
+        limitations:
+            "Alternative commitment schemes are being researched; deployment status is unknown.",
+        source_url: "https://eips.ethereum.org/EIPS/eip-4844",
+    }],
 };
 
 pub const ETHEREUM_PROFILE_VERSION: &str = "0.1";
@@ -45,6 +73,26 @@ pub const ETHEREUM_DISCLAIMER: &str =
     "Offline ecosystem snapshot; not a wallet audit or safety guarantee.";
 
 fn component_json(evidence: &ComponentEvidence) -> String {
+    let mut candidates = String::from("[");
+    for (index, candidate) in evidence.candidates.iter().enumerate() {
+        if index > 0 {
+            candidates.push_str(",");
+        }
+        candidates.push_str(&format!(
+            r#"
+{{
+                "name": "{name}",
+                "status": "{status}",
+                "limitations": "{limitations}",
+                "source_url": "{source_url}"
+            }}"#,
+            name = candidate.name,
+            status = candidate.status,
+            limitations = candidate.limitations,
+            source_url = candidate.source_url,
+        ));
+    }
+    candidates.push(']');
     format!(
         r#"
 {{
@@ -54,7 +102,8 @@ fn component_json(evidence: &ComponentEvidence) -> String {
         "observation": "{observation}",
         "unknown": "{unknown}",
         "source_url": "{source_url}",
-        "reviewed_on": "{reviewed_on}"
+        "reviewed_on": "{reviewed_on}",
+        "candidate_approaches": {candidates}
     }}"#,
         id = evidence.component,
         primitive = evidence.primitive,
@@ -63,6 +112,7 @@ fn component_json(evidence: &ComponentEvidence) -> String {
         unknown = evidence.unknown,
         source_url = evidence.source_url,
         reviewed_on = evidence.reviewed_on,
+        candidates = candidates,
     )
 }
 
