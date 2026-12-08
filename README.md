@@ -1,8 +1,8 @@
-# PQC Compass
+# PQC Ledger
 
-A local, dependency-free Rust CLI that finds a small set of public-key cryptography indicators and produces an HTML report. It is a **first-pass inventory**, not a security audit or a guarantee of quantum safety.
+PQC Ledger is the Rust foundation for a planned altcoin quantum-readiness app. The goal is to explore cryptographic risks and possible migration approaches, not to claim a blockchain is safe or to change its protocol.
 
-![Example PQC Compass report showing three review leads](docs/report-preview.jpg)
+The existing local source-code scanner is retained as a starting point. **Coin-specific analysis and migration proposals are not implemented yet.** Its findings are a first-pass inventory, not a security audit or a guarantee of quantum safety.
 
 ## Quick start
 
@@ -25,6 +25,8 @@ The report is written to standard output; diagnostics go to standard error. Avoi
 ## What stage 1 checks
 
 Simple, case-insensitive source-line patterns for selected RSA, elliptic-curve signature/key exchange, and Diffie–Hellman APIs in Python, JavaScript/TypeScript, Java, Go, and Rust. Findings include the file, line, matched source, and a suggested review action. See `src/main.rs` for the complete rule list.
+
+For Python's `cryptography` library, this includes Ed25519 and X25519 private-key generation.
 
 Patterns are deliberately conservative and are **not parsers**. They can match comments or examples and miss aliases, multiline calls, other libraries, runtime settings, certificates, or cryptography in dependencies. A finding is a review indicator, not proof of a vulnerability; an empty report does not mean a project is quantum-safe. Review your architecture, data lifetimes, and vendor guidance before migrating.
 

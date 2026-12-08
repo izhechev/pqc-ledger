@@ -68,6 +68,18 @@ const RULES: &[Rule] = &[
         action: "Determine whether this key signs or establishes secrets; evaluate the appropriate post-quantum replacement.",
     },
     Rule {
+        pattern: "ed25519privatekey.generate(",
+        category: "Ed25519",
+        explanation: "Ed25519 signatures are vulnerable to a sufficiently capable quantum computer.",
+        action: "Inventory signing and verification dependencies; evaluate post-quantum signatures.",
+    },
+    Rule {
+        pattern: "x25519privatekey.generate(",
+        category: "X25519",
+        explanation: "X25519 key agreement is vulnerable to a sufficiently capable quantum computer.",
+        action: "Assess the secrecy lifetime of protected data and plan post-quantum key establishment.",
+    },
+    Rule {
         pattern: "ecdsa.generatekey(",
         category: "Elliptic curve",
         explanation: "Elliptic-curve signatures are vulnerable to a sufficiently capable quantum computer.",
@@ -223,7 +235,7 @@ fn report(root: &Path, scan: &Scan) -> String {
     let mut html = format!(
         r#"<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PQC Compass · Scan report</title>
+<title>PQC Ledger · Scan report</title>
 <style>
 :root{{color-scheme:light;--paper:#f4f2eb;--ink:#1f2925;--muted:#53625a;--line:#b8c0b4;--accent:#a34429}}
 *{{box-sizing:border-box}}
@@ -256,7 +268,7 @@ footer{{display:flex;justify-content:space-between;gap:20px;border-top:2px solid
 @media(max-width:720px){{main{{padding:0 22px}}.hero{{grid-template-columns:1fr;gap:32px;padding:52px 0 38px}}.stats{{grid-template-columns:repeat(2,minmax(0,1fr))}}.stat{{padding:16px 0;border-bottom:1px solid var(--line)}}.stat+ .stat{{padding-left:16px}}.stat:nth-child(odd){{border-left:0;padding-left:0}}.stat:nth-last-child(-n+1){{border-bottom:0}}.note,.finding{{grid-template-columns:1fr;gap:12px}}.section-title{{padding-top:44px}}footer{{flex-direction:column}}}}
 @media print{{body{{background:white}}main{{max-width:none}}.hero{{padding:30px 0}}.finding{{break-inside:avoid}}a{{text-decoration:none}}}}
 </style></head><body><main>
-<header class="masthead"><span class="brand"><span class="mark" aria-hidden="true"></span>PQC Compass</span><span>Local scan / Report</span></header>
+<header class="masthead"><span class="brand"><span class="mark" aria-hidden="true"></span>PQC Ledger</span><span>Local scan / Report</span></header>
 <section class="hero"><div><div class="label">Post-quantum readiness</div>
 <h1>Cryptography<br>inventory.</h1>
 <p class="intro">A first-pass inventory of selected public-key cryptography indicators. These are review leads, not confirmed vulnerabilities or a complete assessment.</p></div>
@@ -296,14 +308,14 @@ footer{{display:flex;justify-content:space-between;gap:20px;border-top:2px solid
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.as_slice() == ["--help"] || args.as_slice() == ["-h"] {
-        println!("PQC Compass\n\nUsage: pqc-compass scan <directory> [--format html]\n\nWrites an HTML report to stdout. Scan results are heuristic, not a security audit.");
+        println!("PQC Ledger\n\nUsage: pqc-ledger scan <directory> [--format html]\n\nWrites an HTML report to stdout. Scan results are heuristic, not a security audit.");
         return Ok(());
     }
     if args.len() < 2
         || args[0] != "scan"
         || (args.len() != 2 && !(args.len() == 4 && args[2] == "--format" && args[3] == "html"))
     {
-        return Err("Usage: pqc-compass scan <directory> [--format html]".into());
+        return Err("Usage: pqc-ledger scan <directory> [--format html]".into());
     }
     let root = Path::new(&args[1]);
     let metadata =
@@ -333,7 +345,7 @@ fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("pqc-compass: {error}");
+            eprintln!("pqc-ledger: {error}");
             ExitCode::FAILURE
         }
     }

@@ -15,7 +15,7 @@ impl Fixture {
             .as_nanos();
         let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
         let path = std::env::temp_dir().join(format!(
-            "pqc-compass-test-{}-{unique}-{id}",
+            "pqc-ledger-test-{}-{unique}-{id}",
             std::process::id()
         ));
         fs::create_dir(&path).unwrap();
@@ -44,7 +44,7 @@ fn cli_produces_report_and_skips_unsafe_or_unscannable_inputs() {
     #[cfg(unix)]
     std::os::unix::fs::symlink(fixture.0.join("app.py"), fixture.0.join("link.py")).unwrap();
 
-    let output = Command::new(env!("CARGO_BIN_EXE_pqc-compass"))
+    let output = Command::new(env!("CARGO_BIN_EXE_pqc-ledger"))
         .arg("scan")
         .arg(&fixture.0)
         .args(["--format", "html"])
@@ -65,14 +65,14 @@ fn cli_produces_report_and_skips_unsafe_or_unscannable_inputs() {
 #[test]
 fn cli_rejects_missing_directory_and_unsupported_format() {
     let fixture = Fixture::new();
-    let missing = Command::new(env!("CARGO_BIN_EXE_pqc-compass"))
+    let missing = Command::new(env!("CARGO_BIN_EXE_pqc-ledger"))
         .arg("scan")
         .arg(fixture.0.join("missing"))
         .output()
         .unwrap();
     assert!(!missing.status.success());
     assert!(missing.stdout.is_empty());
-    let wrong_format = Command::new(env!("CARGO_BIN_EXE_pqc-compass"))
+    let wrong_format = Command::new(env!("CARGO_BIN_EXE_pqc-ledger"))
         .arg("scan")
         .arg(&fixture.0)
         .args(["--format", "json"])
@@ -80,4 +80,30 @@ fn cli_rejects_missing_directory_and_unsupported_format() {
         .unwrap();
     assert!(!wrong_format.status.success());
     assert!(wrong_format.stdout.is_empty());
+}
+
+#[test]
+fn cli_finds_python_ed25519_and_x25519_key_generation() {
+    let fixture = Fixture::new();
+    fs::write(
+        fixture.0.join("keys.py"),
+        "signing_key = Ed25519PrivateKey.generate()\n\
+         exchange_key = x25519.X25519PrivateKey.generate()\n\
+         public_key = ed25519.Ed25519PublicKey.from_public_bytes(data)\n",
+    )
+    .unwrap();
+
+    let output = Command::new(env!("CARGO_BIN_EXE_pqc-ledger"))
+        .arg("scan")
+        .arg(&fixture.0)
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    let html = String::from_utf8(output.stdout).unwrap();
+    assert!(html.contains("<strong>2</strong><span>review leads</span>"));
+    assert!(html.contains("<h3>Ed25519</h3>"));
+    assert!(html.contains("keys.py:1"));
+    assert!(html.contains("<h3>X25519</h3>"));
+    assert!(html.contains("keys.py:2"));
+    assert!(!html.contains("keys.py:3"));
 }
