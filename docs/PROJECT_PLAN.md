@@ -1,4 +1,4 @@
-# PQC Ledger — project plan
+# PQC Ledger  -  project plan
 
 **Status:** proposal; implementation status updated 8 December 2026
 
@@ -41,12 +41,12 @@ Estimates are **rough solo-developer working days**, not deadlines. They exclude
 
 | Milestone | Deliverable | Acceptance criteria | Estimate |
 | --- | --- | --- | --- |
-| M0 — Research and boundaries | These documents; decide initial scope. | Goals, threat model, constraints and open questions documented. | 1–2 days |
-| M1 — Evidence model | Typed Rust structures and one curated Ethereum profile. | Every substantive claim has a source, component, review date and explicit unknowns; no key or address fields. | 2–3 days |
-| M2 — Offline assessment | `assess ethereum --format json`; existing `scan` remains available. | Known profile produces valid JSON; unknown profile and invalid options fail clearly; no network calls. | 2–3 days |
-| M3 — Report quality | Stable schema, examples, disclaimer and clear candidate status. | Same inputs and profile produce the same output; unknowns and unverified proposals never become “safe” claims. | 2–3 days |
-| M4 — Test and review | Tests, documentation and independent review. | CI passes; test cases cover all components, unsupported inputs and missing evidence; request an independent cryptographic review before positioning the app as a decision tool. | 2–4 days plus review |
-| Later — Expansion | Solana profile, HTML presentation or more networks. | Only after source review, profile-specific tests and confirmed user need. | Not estimated |
+| M0  -  Research and boundaries | These documents; decide initial scope. | Goals, threat model, constraints and open questions documented. | 1–2 days |
+| M1  -  Evidence model | Typed Rust structures and one curated Ethereum profile. | Every substantive claim has a source, component, review date and explicit unknowns; no key or address fields. | 2–3 days |
+| M2  -  Offline assessment | `assess ethereum --format json`; existing `scan` remains available. | Known profile produces valid JSON; unknown profile and invalid options fail clearly; no network calls. | 2–3 days |
+| M3  -  Report quality | Stable schema, examples, disclaimer and clear candidate status. | Same inputs and profile produce the same output; unknowns and unverified proposals never become “safe” claims. | 2–3 days |
+| M4  -  Test and review | Tests, documentation and independent review. | CI passes; test cases cover all components, unsupported inputs and missing evidence; request an independent cryptographic review before positioning the app as a decision tool. | 2–4 days plus review |
+| Later  -  Expansion | Solana profile, HTML presentation or more networks. | Only after source review, profile-specific tests and confirmed user need. | Not estimated |
 
 The MVP is M1–M4. M0 is this documentation, not an implemented assessment feature. M1 (typed evidence records), M2 (offline assessment) and M3 (candidate approaches) are implemented for the curated Ethereum profile as of 8 December 2026; M4 covers final tests, documentation and independent review.
 

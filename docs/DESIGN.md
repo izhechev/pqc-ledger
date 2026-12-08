@@ -1,4 +1,4 @@
-# PQC Ledger — design proposal
+# PQC Ledger  -  design proposal
 
 **Status:** implemented for the curated Ethereum snapshot · **Date:** 8 December 2026
 

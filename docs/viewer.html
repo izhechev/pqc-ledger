@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PQC Ledger — Ethereum Quantum Assessment Viewer</title>
+  <title>PQC Ledger  -  Ethereum Quantum Assessment Viewer</title>
   <style>
     :root {
       --bg: #fafafa;
@@ -79,7 +79,7 @@
 <body>
 <main>
   <header>
-    <h1>PQC Ledger — Ethereum Quantum Assessment</h1>
+    <h1>PQC Ledger  -  Ethereum Quantum Assessment</h1>
     <p class="subtitle">Offline, cited snapshot of quantum-relevant cryptographic components</p>
   </header>
 
@@ -132,10 +132,10 @@ function render(data) {
   document.getElementById('disclaimer').textContent = data.disclaimer || '';
   const meta = document.getElementById('meta');
   meta.innerHTML = `
-    <div><strong>Network:</strong> ${escapeHtml(data.network || '—')}</div>
-    <div><strong>Profile version:</strong> ${escapeHtml(data.profile_version || '—')}</div>
-    <div><strong>Reviewed:</strong> ${escapeHtml(data.reviewed_on || '—')}</div>
-    <div><strong>Schema:</strong> ${escapeHtml(data.schema_version || '—')}</div>
+    <div><strong>Network:</strong> ${escapeHtml(data.network || ' - ')}</div>
+    <div><strong>Profile version:</strong> ${escapeHtml(data.profile_version || ' - ')}</div>
+    <div><strong>Reviewed:</strong> ${escapeHtml(data.reviewed_on || ' - ')}</div>
+    <div><strong>Schema:</strong> ${escapeHtml(data.schema_version || ' - ')}</div>
   `;
 
   const compSection = document.getElementById('componentsSection');
@@ -148,8 +148,8 @@ function render(data) {
       ['Role', c.role],
       ['Observation', c.observation],
       ['Unknown', c.unknown],
-      ['Source', c.source_url ? `<a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">view</a>` : '—'],
-      ['Reviewed', c.reviewed_on || '—'],
+      ['Source', c.source_url ? `<a href="${escapeHtml(c.source_url)}" target="_blank" rel="noopener">view</a>` : ' - '],
+      ['Reviewed', c.reviewed_on || ' - '],
     ];
     if (c.candidate_approaches?.length) {
       rows.push(['Candidates', '']);
@@ -162,7 +162,7 @@ function render(data) {
       });
     }
     if (i < (data.components || []).length - 1) {
-      rows.push(['—', '<hr style="border:none;border-top:1px solid var(--border);margin:.5rem 0;">']);
+      rows.push([' - ', '<hr style="border:none;border-top:1px solid var(--border);margin:.5rem 0;">']);
     }
     rows.forEach(([label, value]) => {
       const tr = document.createElement('tr');

@@ -1,4 +1,4 @@
-# PQC Ledger — research notes
+# PQC Ledger  -  research notes
 
 **Reviewed:** 8 December 2026 · **Scope:** cryptocurrency authorization and related protocol components
 
@@ -43,7 +43,7 @@ The draft Ethereum proposal EIP-8164 specifies a 1,312-byte ML-DSA-44 public key
 
 ## 4. Network case studies
 
-### Ethereum — initial MVP profile
+### Ethereum  -  initial MVP profile
 
 First component entry: [transaction signatures for externally owned accounts](profiles/ethereum-account-signatures.md).
 
@@ -56,9 +56,9 @@ Ethereum's own quantum-readiness overview identifies at least four areas: ECDSA 
 | Data availability | KZG commitments use pairing-based cryptography. [3] | Alternative commitments are being researched; deployment status and security assumptions must be reviewed separately. [3] |
 | Application proofs | Some proof systems rely on elliptic-curve assumptions. [3] | Assess each proof system individually; this is outside the initial profile's detailed coverage. |
 
-EIP-8164 is another **draft** proposing ML-DSA-44 native key delegation. Its page lists test cases as pending. [9] It is evidence of a possible approach—not proof of deployment, endorsement, completeness or suitability for an individual account. Ethereum's roadmap states a post-quantum goal, not a guaranteed network upgrade date. [3]
+EIP-8164 is another **draft** proposing ML-DSA-44 native key delegation. Its page lists test cases as pending. [9] It is evidence of a possible approach - not proof of deployment, endorsement, completeness or suitability for an individual account. Ethereum's roadmap states a post-quantum goal, not a guaranteed network upgrade date. [3]
 
-### Solana — future profile
+### Solana  -  future profile
 
 The Solana Foundation's transaction documentation describes Ed25519 signatures on serialized transaction messages and distinct legacy/v0 and v1 transaction layouts. [4] That establishes one authorization mechanism, not complete coverage of Solana consensus, programs or future upgrades. Before shipping a Solana profile, independently review consensus components, proposal status, transaction formats and official migration documentation. Do not apply Ethereum's account model to Solana.
 
@@ -88,16 +88,16 @@ This is a research snapshot, not financial advice, a wallet audit, a protocol se
 
 All sources were accessed on **8 December 2026**. Living documents and draft specifications can change.
 
-1. [NIST IR 8547 — Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final), final, October 2026; [full report](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf).
-2. [CISA — Post-Quantum Cryptography Initiative](https://www.cisa.gov/topics/risk-management/quantum).
-3. [Ethereum.org — Post-quantum cryptography on Ethereum](https://ethereum.org/roadmap/security/quantum-resistance/), living roadmap; dates and proposed changes are subject to change.
-4. [Solana Foundation — Transaction structure](https://github.com/solana-foundation/solana-com/blob/main/apps/docs/content/docs/en/core/transactions/transaction-structure.mdx), living developer documentation.
-5. [CISA, NSA and NIST — Quantum-readiness: migration to post-quantum cryptography](https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography).
-6. [Bitcoin Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html), P2PKH example; historical documentation, not a complete description of modern Bitcoin.
-7. [Craig Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits](https://arxiv.org/abs/2505.15917), 2025 preprint and theoretical resource estimate.
-8. [NIST — Approval of FIPS 203, 204 and 205](https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved), 2024.
-9. [EIP-8164 — Native Key Delegation for EOAs](https://eips.ethereum.org/EIPS/eip-8164), **draft**, accessed 8 December 2026.
-10. [EIP-8141 — Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141), **draft**, accessed 8 December 2026.
+1. [NIST IR 8547  -  Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final), final, October 2026; [full report](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf).
+2. [CISA  -  Post-Quantum Cryptography Initiative](https://www.cisa.gov/topics/risk-management/quantum).
+3. [Ethereum.org  -  Post-quantum cryptography on Ethereum](https://ethereum.org/roadmap/security/quantum-resistance/), living roadmap; dates and proposed changes are subject to change.
+4. [Solana Foundation  -  Transaction structure](https://github.com/solana-foundation/solana-com/blob/main/apps/docs/content/docs/en/core/transactions/transaction-structure.mdx), living developer documentation.
+5. [CISA, NSA and NIST  -  Quantum-readiness: migration to post-quantum cryptography](https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography).
+6. [Bitcoin Developer Guide  -  Transactions](https://developer.bitcoin.org/devguide/transactions.html), P2PKH example; historical documentation, not a complete description of modern Bitcoin.
+7. [Craig Gidney  -  How to factor 2048 bit RSA integers with less than a million noisy qubits](https://arxiv.org/abs/2505.15917), 2025 preprint and theoretical resource estimate.
+8. [NIST  -  Approval of FIPS 203, 204 and 205](https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved), 2024.
+9. [EIP-8164  -  Native Key Delegation for EOAs](https://eips.ethereum.org/EIPS/eip-8164), **draft**, accessed 8 December 2026.
+10. [EIP-8141  -  Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141), **draft**, accessed 8 December 2026.
 
 [1]: https://csrc.nist.gov/pubs/ir/8547/final
 [2]: https://www.cisa.gov/topics/risk-management/quantum

@@ -32,7 +32,7 @@ Open `report.html` in a browser. For your own project:
 
 View the assessment in a browser (no install):
 
-[Live viewer](https://izhechev.github.io/pqc-ledger/) — paste `assessment.json` or load the bundled example.
+[Live viewer](https://izhechev.github.io/pqc-ledger/)  -  paste `assessment.json` or load the bundled example.
 
 
 ```sh
