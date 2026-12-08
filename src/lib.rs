@@ -29,3 +29,13 @@ pub const ETHEREUM_VALIDATOR_SIGNATURES: ComponentEvidence = ComponentEvidence {
     source_url: "https://github.com/ethereum/ethereum-org-website/blob/982d37e717f5231836777136c5c945977f6bcb1a/public/content/roadmap/security/quantum-resistance/index.md",
     reviewed_on: "2026-12-08",
 };
+
+pub const ETHEREUM_BLOB_COMMITMENTS: ComponentEvidence = ComponentEvidence {
+    component: "blob-commitments",
+    primitive: "KZG polynomial commitment",
+    role: "Commit to the contents of an Ethereum transaction blob.",
+    observation: "A KZG proof lets a verifier check that a supplied blob matches its commitment.",
+    unknown: "Whether a particular blob is currently available to download.",
+    source_url: "https://eips.ethereum.org/EIPS/eip-4844#networking",
+    reviewed_on: "2026-12-08",
+};
